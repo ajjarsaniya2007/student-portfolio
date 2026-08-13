@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
+import NavBar from './components/NavBar';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
-import ParticleBackground from './components/ParticleBackground';
+import Home from './pages/Home';
+import Projects from './pages/Projects';
+import Contact from './pages/Contact';
+import NotFound from './components/NotFound';
 
-// Helper component to auto scroll to top on page navigation
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -35,26 +33,26 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div style={{ position: 'relative', backgroundColor: 'var(--bg-main)', color: 'var(--text-main)', minHeight: '100vh', transition: 'all 0.4s ease' }}>
-        {/* Custom Glow Cursor */}
-        <CustomCursor />
+      <div
+        style={{
+          position: 'relative',
+          backgroundColor: 'var(--bg-main)',
+          color: 'var(--text-main)',
+          minHeight: '100vh',
+          transition: 'all 0.4s ease',
+        }}
+      >
+        <NavBar theme={theme} onToggleTheme={toggleTheme} />
 
-        {/* Interactive Particle Network */}
-        <ParticleBackground />
-
-        {/* Header Navigation */}
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
-
-        {/* Page Routes */}
         <main>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 
-        {/* Footer */}
         <Footer />
       </div>
     </BrowserRouter>

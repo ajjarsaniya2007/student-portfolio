@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Sparkles, MapPin, Code2 } from 'lucide-react';
+import { Sparkles, MapPin } from 'lucide-react';
 
-const Hero = () => {
+const Header = () => {
   const [typedText, setTypedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
@@ -217,7 +217,6 @@ const Hero = () => {
                 position: 'relative',
               }}
             >
-              {/* Illustration Header */}
               <div style={{ textAlign: 'center' }}>
                 <svg width="120" height="120" viewBox="0 0 100 100" fill="none" style={{ margin: '0 auto' }}>
                   <circle cx="50" cy="50" r="45" fill="url(#grad1)" opacity="0.15" />
@@ -286,4 +285,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Header;

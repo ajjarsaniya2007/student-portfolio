@@ -45,6 +45,8 @@ const Contact = () => {
     }
   };
 
+  const [sentMessages, setSentMessages] = useState([]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
@@ -53,6 +55,18 @@ const Contact = () => {
 
     setTimeout(() => {
       setIsSubmitting(false);
+      
+      // Save sent message to list
+      const newMessage = {
+        id: Date.now(),
+        name: formData.name,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+      setSentMessages((prev) => [newMessage, ...prev]);
+
       setSubmitted(true);
 
       // Trigger Confetti effect
@@ -92,7 +106,7 @@ const Contact = () => {
           alignItems: 'start',
         }}
       >
-        {/* Contact Info & Details */}
+        {/* Contact Info & Sent Messages List */}
         <div>
           <div className="glass-card" style={{ padding: '36px', marginBottom: '24px' }}>
             <h3 style={{ fontSize: '1.4rem', marginBottom: '16px' }}>Direct Communication</h3>
@@ -146,6 +160,39 @@ const Contact = () => {
               </div>
             </div>
           </div>
+
+          {/* Live Sent Messages Section on Same Page */}
+          {sentMessages.length > 0 && (
+            <div className="glass-card" style={{ padding: '28px' }}>
+              <h4 style={{ fontSize: '1.1rem', marginBottom: '16px', color: 'var(--text-main)' }}>
+                Transmitted Messages ({sentMessages.length})
+              </h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                {sentMessages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    style={{
+                      background: 'var(--bg-main)',
+                      padding: '16px',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
+                      <strong style={{ fontSize: '0.92rem', color: 'var(--accent-primary)' }}>{msg.name}</strong>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{msg.time}</span>
+                    </div>
+                    <div style={{ fontSize: '0.82rem', fontWeight: '600', color: 'var(--text-main)', marginBottom: '4px' }}>
+                      {msg.subject}
+                    </div>
+                    <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', margin: 0, lineHeight: '1.5' }}>
+                      "{msg.message}"
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Form or Success State */}
@@ -171,7 +218,7 @@ const Contact = () => {
               </div>
               <h3 style={{ fontSize: '1.6rem', marginBottom: '12px' }}>Message Dispatched!</h3>
               <p style={{ color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '24px' }}>
-                Thank you, <strong style={{ color: '#FFFFFF' }}>{formData.name}</strong>. Your inquiry has been transmitted successfully. I will respond to your message shortly.
+                Thank you, <strong style={{ color: 'var(--accent-primary)' }}>{formData.name}</strong>. Your message is rendered below on this page.
               </p>
               <button
                 onClick={() => {
